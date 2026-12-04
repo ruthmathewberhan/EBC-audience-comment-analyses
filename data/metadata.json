@@ -1,0 +1,45 @@
+{
+  "model": "intfloat/multilingual-e5-base",
+  "configuration": "E5_script_adjusted_KMedoids",
+  "rows": 5332,
+  "seed": 42,
+  "reconstruction_agreement": 1.0,
+  "medoid_method": "Minimum total distance within each frozen cluster",
+  "forced_mapping": {
+    "0": "Positive",
+    "1": "Neutral",
+    "2": "Negative"
+  },
+  "majority_mapping": {
+    "0": "Positive",
+    "1": "Negative",
+    "2": "Negative"
+  },
+  "mapping_ties": 1,
+  "calibration_counts": {
+    "0": {
+      "Negative": 3,
+      "Neutral": 3,
+      "Positive": 11
+    },
+    "1": {
+      "Negative": 7,
+      "Neutral": 1,
+      "Positive": 6
+    },
+    "2": {
+      "Negative": 7,
+      "Neutral": 0,
+      "Positive": 1
+    }
+  },
+  "reviewed_n": 127,
+  "clear_n": 79,
+  "test_n": 40,
+  "ARI": 0.09192026743917432,
+  "NMI": 0.08565741733631588,
+  "forced_test_accuracy": 0.425,
+  "forced_neutral_recall": 0.5,
+  "majority_test_accuracy": 0.625,
+  "disclaimer": "Candidate dataset; not all comments verified relevant. One-to-one labels are exploratory, not validated sentiment predictions."
+}
