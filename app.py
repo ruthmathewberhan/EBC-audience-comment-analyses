@@ -37,8 +37,7 @@ except Exception as e:
     st.caption(str(e)); st.stop()
 mode=st.sidebar.radio('Cluster interpretation',['Three-class demonstration','Human majority mapping'])
 mapping=meta['forced_mapping'] if mode.startswith('Three') else meta['majority_mapping']
-st.sidebar.caption('Three-class mode imposes a one-to-one interpretation. It is not proof that all three sentiments were discovered.')
-st.sidebar.caption('No sentiment model, no API key. New text is not persisted by the app.')
+st.sidebar.caption('Three-class mode imposes a one-to-one interpretation.')
 if meta['reconstruction_agreement']<.99:
     st.sidebar.warning('Medoid reconstruction differs from some frozen cluster assignments.')
 
@@ -73,7 +72,7 @@ if page=='Clustering results':
     if (DATA/'internal_metrics.csv').exists():
         with st.expander('Compare original clustering algorithms'):
             st.dataframe(pd.read_csv(DATA/'internal_metrics.csv'),hide_index=True,use_container_width=True)
-    st.info('The points represent real retrieved candidates, not a fully verified relevant corpus. Clusters are overlapping and neutral sentiment may not be reliably identified. PCA is only a visualization.')
+    st.info('The points represent real retrieved candidates. PCA is only a visualization.')
 else:
     st.title('Analyze a comment')
     st.write('Enter a comment in English, Amharic, Afaan Oromoo, Tigrinya, or another language. The model assigns it to the nearest reconstructed medoid in the original feature space.')
@@ -102,4 +101,4 @@ else:
         d=pd.DataFrame({'Cluster':[f'Cluster {i} · {label(i)}' for i in range(3)],'Euclidean distance':result['distance']})
         st.plotly_chart(px.bar(d,x='Euclidean distance',y='Cluster',orientation='h',title='Distance to cluster medoids (smaller is closer)'),use_container_width=True)
         st.caption('Distances are not probabilities or confidence scores. Open Clustering results to see the new point.')
-    st.warning('Experimental interpretation only. Any non-empty input receives a cluster, including unrelated comments. Relevance is not checked here; sentiment toward EBC may be misidentified. Three-class mode can label a cluster Neutral even when human evidence is weak.')
+    st.warning('Experimental interpretation only. Any non-empty input receives a cluster.')
